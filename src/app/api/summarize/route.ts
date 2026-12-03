@@ -16,7 +16,8 @@ const MODELS = [
 
 export async function POST(req: Request) {
   try {
-    const { prompt, format, file, url } = await req.json();
+    const { prompt, format, file, url, summaryLength, customInstructions } =
+      await req.json();
 
     let sourceText = prompt;
 
@@ -67,6 +68,8 @@ export async function POST(req: Request) {
       
       Requirements:
       - Format: ${format}
+      - Detail Level: ${summaryLength || "Balanced"}
+      ${customInstructions ? `- Additional Instructions: ${customInstructions}` : ""}
       - Output: Use clean Markdown formatting. Do not use generic introductions like "Here is the summary".
       
       Content to summarize:
