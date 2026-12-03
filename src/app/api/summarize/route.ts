@@ -1,6 +1,7 @@
 import { extractTextFromUrl } from "@/utils/url";
 import { groq } from "@ai-sdk/groq";
 import { streamText } from "ai";
+import { extractText } from "unpdf";
 
 import { createRequire } from "module";
 
@@ -35,22 +36,11 @@ export async function POST(req: Request) {
       }
     } else if (file?.data && file?.mediaType === "application/pdf") {
       const pdfBuffer = Buffer.from(file.data, "base64");
-      const pdfModule = require("pdf-parse");
-      const pdfParse = pdfModule.default ?? pdfModule;
+      const { text } = await extractText(new Uint8Array(pdfBuffer), {
+        mergePages: true,
+      });
 
-      let extractedText = "";
-      if (typeof pdfParse === "function") {
-        // pdf-parse v1.x
-        const parsed = await pdfParse(pdfBuffer);
-        extractedText = parsed.text;
-      } else if (pdfModule.PDFParse) {
-        // pdf-parse v2.x
-        const parser = new pdfModule.PDFParse({ data: pdfBuffer });
-        const parsed = await parser.getText();
-        extractedText = parsed.text;
-      }
-
-      sourceText = extractedText?.trim();
+      sourceText = text?.trim();
 
       if (!sourceText) {
         return new Response(
