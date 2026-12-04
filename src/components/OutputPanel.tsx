@@ -41,7 +41,7 @@ export default function OutputPanel({
           <div className="flex gap-2">
             <button
               type="button"
-              className="p-2 glass-input hover:bg-white/20 rounded-lg text-slate-600 transition-colors"
+              className="p-2 glass-input hover:bg-white/20 rounded-lg text-slate-600 transition-colors cursor-pointer"
               onClick={handleCopy}
               title="Copy to clipboard"
             >
@@ -49,7 +49,7 @@ export default function OutputPanel({
             </button>
             <button
               type="button"
-              className="p-2 glass-input hover:bg-white/20 rounded-lg text-slate-600 transition-colors"
+              className="p-2 glass-input hover:bg-white/20 rounded-lg text-slate-600 transition-colors cursor-pointer"
               onClick={handleDownload}
               title="Download .md"
             >

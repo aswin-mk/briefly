@@ -32,7 +32,7 @@ export default function ActionControls({
         className="glass-input px-4 py-3 text-sm appearance-none cursor-pointer flex-1"
       >
         {FORMAT_OPTIONS.map((option) => (
-          <option key={option} value={option}>
+          <option key={option} value={option} className="cursor-pointer">
             {option}
           </option>
         ))}
