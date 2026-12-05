@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Library, Settings } from "lucide-react";
+import { Home, Library, Settings, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 const NAV_ITEMS = [
   {
@@ -22,6 +23,22 @@ const NAV_ITEMS = [
 
 export default function NavBar() {
   const pathname = usePathname();
+
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mobileNavRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        mobileNavRef.current &&
+        !mobileNavRef.current.contains(e.target as Node)
+      ) {
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   return (
     <>
@@ -53,25 +70,40 @@ export default function NavBar() {
         </nav>
       </header>
 
-      {/* Mobile Bottom Dock */}
-      <div className="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm">
-        <nav className="glass-panel px-6 py-4 flex justify-between items-center text-slate-600">
-          {NAV_ITEMS.map(({ href, mobileLabel, icon: Icon }) => {
-            const isActive = pathname === href;
-            return (
-              <Link
-                key={href}
-                href={href}
-                className={`flex flex-col items-center gap-1 transition-colors ${
-                  isActive ? "text-indigo-600" : "hover:text-slate-900"
-                }`}
-              >
-                <Icon size={20} />
-                <span className="text-[10px] font-medium">{mobileLabel}</span>
-              </Link>
-            );
-          })}
-        </nav>
+      {/* Mobile Floating Logo Trigger & Upward Dropdown */}
+      <div ref={mobileNavRef} className="md:hidden fixed bottom-6 right-6 z-50">
+        {mobileMenuOpen && (
+          <nav className="absolute bottom-full right-0 mb-3 w-48 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 p-2 shadow-lg shadow-indigo-950/10 space-y-1">
+            {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+              const isActive = pathname === href;
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                    isActive
+                      ? "bg-white-10 text-indigo-700 font-semibold"
+                      : "text-slate-700  hover:text-slate-900"
+                  }`}
+                >
+                  <Icon size={17} />
+                  <span>{label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+        )}
+
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          aria-expanded={mobileMenuOpen}
+          aria-label="Toggle navigation menu"
+          className="h-12 px-4 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 shadow-lg shadow-indigo-950/15 flex items-center justify-center text-slate-800 font-bold tracking-tight active:scale-95 transition-all"
+        >
+          {mobileMenuOpen ? <X size={18} className="text-indigo-600" /> : "Br."}
+        </button>
       </div>
     </>
   );

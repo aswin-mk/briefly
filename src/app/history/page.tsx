@@ -59,7 +59,7 @@ export default function LibraryPage() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 h-[calc(100vh-9rem)] overflow-hidden">
       {/* LEFT COLUMN: Saved Summaries List */}
-      <section className="glass-panel rounded-2xl p-6 flex flex-col h-full min-h-0 overflow-hidden">
+      <section className="glass-panel rounded-4xl corner-squircle p-6 flex flex-col h-full min-h-0 overflow-hidden">
         <div className="shrink-0 flex items-center justify-between mb-4">
           <h1 className="text-2xl font-semibold tracking-tight text-slate-800">
             Library
@@ -91,13 +91,13 @@ export default function LibraryPage() {
             />
           </div>
 
-          <div className="flex gap-1 p-1 glass-input rounded-xl">
+          <div className="flex gap-1 p-1 glass-input rounded-3xl corner-squircle">
             {(["all", "url", "file", "text"] as const).map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setTypeFilter(tab)}
-                className={`px-3 py-1 rounded-lg text-xs font-medium capitalize transition-all cursor-pointer ${
+                className={`px-3 py-1 rounded-2xl corner-squircle text-xs font-medium capitalize transition-all cursor-pointer ${
                   typeFilter === tab
                     ? "bg-white/60 text-indigo-700 shadow-xs"
                     : "text-slate-500 hover:text-slate-800"
@@ -175,7 +175,7 @@ export default function LibraryPage() {
                   </div>
 
                   <div className="flex items-center gap-1 shrink-0">
-                    <span className="p-1.5 rounded-lg text-slate-400 group-hover:text-indigo-600 transition-colors">
+                    <span className="p-1.5 rounded-2xl corner-squircle text-slate-400 group-hover:text-indigo-600 transition-colors">
                       <ArrowUpRight size={16} />
                     </span>
                     <button
@@ -184,7 +184,7 @@ export default function LibraryPage() {
                         e.stopPropagation();
                         handleDelete(item.id);
                       }}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-500/10 transition-colors"
+                      className="p-1.5 rounded-2xl corner-squircle text-slate-400 hover:text-red-600 hover:bg-red-500/10 transition-colors"
                       title="Delete summary"
                     >
                       <Trash2 size={15} />

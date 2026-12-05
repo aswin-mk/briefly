@@ -114,7 +114,7 @@ function WorkspaceContent() {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 h-[calc(100vh-9rem)] overflow-hidden">
-      <section className="glass-panel rounded-2xl p-6 flex flex-col h-full min-h-0 overflow-hidden">
+      <section className="glass-panel rounded-4xl corner-squircle p-6 flex flex-col h-full min-h-0 overflow-hidden">
         <h1 className="text-2xl font-semibold tracking-tight text-slate-800 mb-4">
           What are we summarizing?
         </h1>
@@ -124,7 +124,7 @@ function WorkspaceContent() {
         <div className="flex-1 flex min-h-0 overflow-y-auto my-4 pr-1">
           {activeTab === "text" && (
             <textarea
-              className="w-full h-full glass-input p-4 resize-none"
+              className="w-full h-full glass-input p-4 resize-none "
               placeholder="Paste your article, notes, or transcript here..."
               value={inputContent}
               onChange={(e) => setInputContent(e.target.value)}

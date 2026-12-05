@@ -9,13 +9,7 @@ import {
   saveSettings,
 } from "@/utils/storage";
 import { DEFAULT_SETTINGS, UserSettings } from "@/types/briefly";
-
-const FORMAT_OPTIONS = [
-  "TL;DR",
-  "Bullet Points",
-  "Executive Brief",
-  "Explain Like I'm 5",
-];
+import FormatSelect from "@/components/FormatSelect";
 
 const LENGTH_OPTIONS: UserSettings["summaryLength"][] = [
   "Concise",
@@ -51,7 +45,7 @@ export default function SettingsPage() {
 
   return (
     <div className="max-w-2xl mx-auto h-[calc(100vh-9rem)] overflow-hidden">
-      <section className="glass-panel rounded-2xl p-6 flex flex-col h-full min-h-0 overflow-hidden">
+      <section className="glass-panel rounded-4xl corner-squircle p-6 flex flex-col h-full min-h-0 overflow-hidden">
         <h1 className="text-2xl font-semibold tracking-tight text-slate-800 mb-4 shrink-0">
           Settings
         </h1>
@@ -62,21 +56,10 @@ export default function SettingsPage() {
             <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
               Default Summary Format
             </label>
-            <select
+            <FormatSelect
               value={draft.defaultFormat}
-              onChange={(e) =>
-                setDraft({ ...draft, defaultFormat: e.target.value })
-              }
-              className="w-full glass-input px-3.5 py-2.5 text-sm cursor-pointer"
-            >
-              {FORMAT_OPTIONS.map((opt) => (
-                <option key={opt} value={opt} className="cursor-pointer">
-                  <div className="cursor-pointer glass-panel w-full px-2 py-1">
-                    {opt}
-                  </div>
-                </option>
-              ))}
-            </select>
+              onChange={(val) => setDraft({ ...draft, defaultFormat: val })}
+            />
           </div>
 
           {/* Summary Depth / Length */}
@@ -84,15 +67,15 @@ export default function SettingsPage() {
             <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
               Summary Length
             </label>
-            <div className="grid grid-cols-3 gap-2 p-1 glass-input rounded-xl">
+            <div className="grid grid-cols-3 gap-2 p-1 glass-input rounded-3xl corner-squircle">
               {LENGTH_OPTIONS.map((len) => (
                 <button
                   key={len}
                   type="button"
                   onClick={() => setDraft({ ...draft, summaryLength: len })}
-                  className={`py-2 rounded-lg text-xs font-medium cursor-pointer transition-all ${
+                  className={`py-2 rounded-2xl corner-squircle text-xs font-medium cursor-pointer transition-all ${
                     draft.summaryLength === len
-                      ? "bg-white/70 text-indigo-700 shadow-xs"
+                      ? "bg-white/40 text-indigo-700 shadow-xs"
                       : "text-slate-500 hover:text-slate-800"
                   }`}
                 >
@@ -103,8 +86,8 @@ export default function SettingsPage() {
           </div>
 
           {/* Auto-save Toggle */}
-          <div className="flex items-center justify-between glass-input p-3.5">
-            <div>
+          <div className="flex items-center justify-between gap-4 glass-input p-3.5">
+            <div className="min-w-0">
               <p className="text-sm font-medium text-slate-800">
                 Auto-save to Library
               </p>
@@ -122,12 +105,12 @@ export default function SettingsPage() {
                   autoSaveToLibrary: !draft.autoSaveToLibrary,
                 })
               }
-              className={`w-11 h-6 rounded-full transition-colors p-0.5 cursor-pointer ${
-                draft.autoSaveToLibrary ? "bg-indigo-600" : "bg-slate-300"
+              className={`relative h-6 w-11 cursor-pointer shrink-0 rounded-full transition-colors ${
+                draft.autoSaveToLibrary ? "bg-indigo-600" : "bg-white/50"
               }`}
             >
               <span
-                className={`block w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                className={`pointer-events-none absolute top-1/2 left-0.5 h-5 w-5 -translate-y-1/2 rounded-full bg-white shadow-xs transition-transform ${
                   draft.autoSaveToLibrary ? "translate-x-5" : "translate-x-0"
                 }`}
               />
@@ -165,7 +148,7 @@ export default function SettingsPage() {
               type="button"
               disabled={libraryCount === 0}
               onClick={handleClearLibrary}
-              className="px-3 py-1.5 rounded-lg text-xs font-medium text-red-600 bg-red-500/10 hover:bg-red-500/20 disabled:opacity-40 flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-2xl corner-squircle text-xs font-medium text-red-600 bg-red-500/10 hover:bg-red-500/20 disabled:opacity-40 flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Trash2 size={14} /> Clear History
             </button>
@@ -177,7 +160,7 @@ export default function SettingsPage() {
           <button
             type="button"
             onClick={handleReset}
-            className="px-3.5 py-2 rounded-xl text-xs font-medium text-slate-600 hover:bg-white/40 flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3.5 py-2 rounded-3xl corner-squircle text-xs font-medium text-slate-600 hover:bg-white/40 flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <RotateCcw size={14} /> Reset Defaults
           </button>
@@ -185,7 +168,7 @@ export default function SettingsPage() {
           <button
             type="button"
             onClick={handleSave}
-            className="bg-indigo-600/90 hover:bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2 shadow-md shadow-indigo-600/20 transition-all cursor-pointer"
+            className="bg-indigo-600/90 hover:bg-indigo-600 text-white px-5 py-2.5 rounded-3xl corner-squircle text-sm font-medium flex items-center gap-2 shadow-md shadow-indigo-600/20 transition-all cursor-pointer"
           >
             {savedNotice ? (
               <>

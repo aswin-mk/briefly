@@ -19,7 +19,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${inter.className} min-h-screen flex flex-col`}>
         <NavBar />
-        <main className="flex-1 w-full max-w-7xl mx-auto p-4 md:p-6 mb-24 md:mb-0 z-10">
+        <main className="flex-1 w-full max-w-7xl mx-auto p-4 md:p-6 z-10">
           {children}
         </main>
       </body>

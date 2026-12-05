@@ -60,6 +60,7 @@ export async function POST(req: Request) {
       - Format: ${format}
       - Detail Level: ${summaryLength || "Balanced"}
       ${customInstructions ? `- Additional Instructions: ${customInstructions}` : ""}
+      - Do not use raw HTML tags like <br>.
       - Output: Use clean Markdown formatting. Do not use generic introductions like "Here is the summary".
       
       Content to summarize:

@@ -17,13 +17,13 @@ const TABS: { id: InputTab; label: string; icon: typeof Link2 }[] = [
 
 export default function InputTabs({ activeTab, onTabChange }: InputTabsProps) {
   return (
-    <div className="shrink-0 flex gap-2 p-1 glass-input rounded-2xl w-full">
+    <div className="shrink-0 flex gap-2 p-1 glass-input rounded-4xl w-full">
       {TABS.map(({ id, label, icon: Icon }) => (
         <button
           key={id}
           type="button"
           onClick={() => onTabChange(id)}
-          className={`flex-1 py-2 px-4 rounded-xl text-sm font-medium flex cursor-pointer items-center justify-center gap-2 transition-all ${
+          className={`flex-1 py-2 px-4 rounded-3xl corner-squircle text-sm font-medium flex cursor-pointer items-center justify-center gap-2 transition-all ${
             activeTab === id
               ? "bg-white/40 shadow-sm text-indigo-700"
               : "text-slate-500 hover:text-slate-800"
